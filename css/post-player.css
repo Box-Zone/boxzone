@@ -1,0 +1,32 @@
+.player {
+	display: flex;
+	padding: 5px;
+	align-items: center;
+	gap: 10px;
+	margin: 20px 0px 15px 0px;
+}
+        
+#wave {
+	flex: 1;
+	height: 50px;
+	transform: translateY(-6px);
+}
+        
+button {
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: #cfc2fa;
+}
+        
+#btn {
+	width: 23px;
+	font-size: 30px;
+}
+        
+#speedBtn {
+	font-size: 14px;
+	font-family: LTWave-Bold;
+	padding: 5px 0px;
+	color: #cfc2fa;
+}

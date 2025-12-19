@@ -1,0 +1,11 @@
+.social-iframe{
+  width: calc(100% - 5px);
+  margin-top: 30px;
+}
+
+.conteudo-post  .social-iframe{
+  width: 100%!important;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0px;
+}

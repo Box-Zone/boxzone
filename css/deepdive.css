@@ -1,0 +1,10 @@
+.DeepDive .conteudo-lateral-l img{
+	width: 109px;
+	height: 217px;
+	position: absolute;
+	transform: translateY(-8px);
+}
+
+.DeepDive .conteudo-lateral-c{
+	background: #b22222;
+}

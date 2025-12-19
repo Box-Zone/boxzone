@@ -1,0 +1,54 @@
+/* Youtube */
+.yt-video{
+  width: calc(100% - 5px);
+  height: calc(113px + (358 - 113) * ((100vw - 240px) / (640 - 240)));
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 30px;
+}
+
+@media(min-width: 640px){
+  .yt-video{
+    height: 358px;
+  }
+}
+
+@media(min-width: 768px){
+  .yt-video{
+    width: calc(100% - 15px);
+  }
+}
+
+@media(min-width: 1180px){
+  .yt-video{
+    height: 326px;
+  }
+}
+
+
+
+
+
+/* Youtube */
+.conteudo-post .yt-video {
+  width: 100%!important;
+  height: calc(146px + (337 - 146) * ((100vw - 240px) / (640 - 240)));
+}
+
+@media(min-width: 640px) {
+  .conteudo-post .yt-video {
+    height: 358px;
+  }
+}
+
+@media(min-width: 992px){
+  .conteudo-post .yt-video {
+    height: calc(376px + (468 - 376) * ((100vw - 992px) / (1180 - 992)));
+  }
+}
+
+@media(min-width: 1180px){
+  .conteudo-post .yt-video {
+    height: 468px;
+  }
+}

@@ -1,0 +1,223 @@
+#arquivos-search {
+  display: none;
+}
+
+.titulo-arquivos {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 20px;
+  background: #4200FF;
+  background: linear-gradient(180deg, rgba(66, 0, 255, 1) 0%, rgba(0, 0, 0, 0) 92%);
+}
+
+.titulo-arquivos h1 {
+  width: 100%;
+  max-width: 1100px;
+  font-family: HeadingNowTrial;
+  font-size: calc(90px + (112 - 90) * ((100vw - 240px) / (640 - 240)));
+  font-weight: lighter;
+  padding-top: 160px;
+  padding-right: 15px;
+  
+  /* Propriedades para limitar texto */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  .titulo-arquivos{
+    padding-left: 0px;
+  }
+
+  .titulo-arquivos h1{
+    width: calc(600px + (700 - 600) * ((100vw - 640px) / (768 - 640)));
+    font-size: 112px;
+    margin: 0 auto;
+    transform: translate(calc(0px + (15 - 0) * ((100vw - 640px) / (768 - 640))), 0px);
+  }
+}
+
+@media (min-width: 768px) {
+  .titulo-arquivos h1{
+    width: 670px;
+    transform: translate(15px, 0px);
+  }
+}
+
+@media (min-width: 1180px) {
+  .titulo-arquivos h1{
+    width: 1110px;
+    transform: translate(35px, 0px);
+    font-size: 140px;
+  }
+}
+
+
+.arquivos{
+  width: calc(220px + (600 - 220) * ((100vw - 240px) / (640 - 240)));
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+.arquivos-centro{
+  width: 100%;
+}
+
+.arquivos-lateral {
+  width: 100%;
+  display: none;
+}
+
+@media(min-width: 640px){
+  .arquivos{
+    width: 600px;
+    transform: translateX(0);
+  }
+}
+
+@media(min-width: 768px){
+  .arquivos{
+    width: 600px;
+    transform: translateX(0);
+  }
+}
+
+@media(min-width: 1180px){
+  .arquivos{
+    width: 1110px;
+    flex-direction: row;
+    justify-content: space-between;
+    transform: translateX(35px);
+  }
+  .arquivos-centro{
+    width: 600px;
+  }
+  
+  .arquivos-lateral{
+    width: 380px;
+    display: block;
+  }
+}
+
+
+@media(min-width: 1180px){
+  .arquivos-centro .c-bloco02 p:nth-of-type(2) a::after {
+    width: 540px;
+    height: 360px;
+  }
+  
+  .arquivos-centro .c-bloco02 p:nth-of-type(2) a img{
+    width: 540px;
+    height: 360px;
+  }
+
+  .arquivos-centro .c-bloco02 h1{
+    width: 488px;
+    font-size: 28px;
+    line-height: 28px;
+    transform: translate(6px, -27px);
+  }
+
+  .arquivos-centro .c-bloco02 p:nth-of-type(3){
+    width: 488px;
+    font-size: 18.7px;
+    line-height: 22px;
+    transform: translate(6px, -25px);
+  }
+
+  .arquivos-centro .c-bloco02 p:nth-of-type(4){
+    width: 488px;
+    font-family: trebuc;
+    font-size: 12px;
+    text-transform: uppercase;
+    transform: translate(6px, -16px);
+  }
+}
+
+.veja-mais {
+    width: 130px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: LTWave-Bold;
+    font-size: 20px;
+    color: #cfc2fa;
+    border: 1px solid #cfc2fa;
+    box-shadow: 3px 3px 0px #cfc2fa;
+    border-radius: 6px;
+    margin: 30px auto 30px auto;
+    transition: 0.3s;
+    cursor: pointer;
+    background: transparent;
+}
+
+
+.arquivos-area{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 163px;
+}
+
+.arquivos-lateral-c {
+  padding-top: 20px;
+}
+
+.arquivos-lateral-l {
+  width: 136px;
+  height: 478px;
+  position: absolute;
+  right: 0;
+  z-index: -1;
+}
+
+.arquivos-lateral-l a img{
+  min-width: 165px;
+  max-width: 165px;
+  height: 478px;
+}
+
+
+
+.arquivos-lateral-c h3{
+  font-family: trebuc;
+  font-size: 16px;
+  line-height: 24px;
+  color: #bafa00;
+  margin-left: 26px;
+  margin-bottom: 19px;
+}
+
+.arquivos-lateral-texto {
+  display: flex;
+  column-gap: 17px;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  position: relative;
+  border-bottom: 1px solid rgba(207, 194, 250, 0.2);
+  border-image: linear-gradient(to right, #cfc2fa 230px, rgba(0,0,0,0.0) 0) 1;
+}
+
+.arquivos-lateral-texto:last-child{
+  border-bottom: none;
+}
+
+.arquivos-lateral-texto p {
+  display: flex;
+  justify-content: center;
+  font-family: LTWave-Bold;
+  color: #bafa00;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.arquivos-lateral-texto h1 {
+  font-family: LTWave-Bold;
+  font-size: 19.8px;
+  line-height: 20.8px;
+}

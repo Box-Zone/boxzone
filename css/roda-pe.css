@@ -1,0 +1,105 @@
+.roda-pe{
+    width: 100%;
+    margin-top: 60px;
+    padding: 0px 20px;
+    background: rgba(251,249,244,0.05);
+    box-shadow: 0 -3px 0px 0px rgba(251,249,244,0.1);
+}
+
+.roda-pe-logo-social{
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.roda-pe-logo-social figure{
+    height: 138px;
+    display: flex;
+    border-bottom: 1px dashed #bafa00;
+    transform: translateY(-30px);
+}
+
+.roda-pe-logo-social figure a img{
+    width: 147px;
+    height: 156px;
+}
+
+.roda-pe-logo-social div{
+    display: flex;
+    column-gap: 15px;
+}
+
+.roda-pe-logo-social div i{
+    font-size: 24px;
+}
+
+.roda-pe-menu-01{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    margin-top: 37px;
+}
+
+.roda-pe-menu-01 a{
+    font-family: Montserrat;
+    font-size: 14px;
+    font-weight: bolder;
+    border-right: 2px solid #bafa00;
+    padding-right: 10px;
+}
+
+.roda-pe-menu-02{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+.roda-pe-menu-02 a{
+    font-family: trebuc;
+    font-size: 14px;
+    border-right: 2px solid #bafa00;
+    padding-right: 10px;
+}
+
+.roda-pe-menu-01 a:last-child,
+.roda-pe-menu-02 a:last-child{
+    border-right: 0px;
+}
+
+.roda-pe-copy{
+    font-family: trebuc;
+    font-size: 14px;
+    text-transform: uppercase;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    margin-top: 29px;
+}
+
+@media(min-width: 768px){
+    .roda-pe-logo-social {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px dashed #bafa00;
+    }
+
+    .roda-pe-logo-social figure{
+        height: 107px;
+        border: none;
+    }
+
+    .roda-pe-logo-social div{
+        align-items: flex-end;
+        padding-bottom: 22px ;
+    }
+
+    .roda-pe-logo-social div i{
+    }
+}
