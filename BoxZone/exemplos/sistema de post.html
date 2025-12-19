@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Posts - Sistema de Gerenciamento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --verde: #bafa00;
+            --roxo: #cfc2fa;
+            --roxo-escuro: #a594f0;
+            --cinza: #f5f5f5;
+            --cinza-escuro: #333;
+            --borda: rgba(207, 194, 250, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #000;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: var(--verde);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu li {
+            margin-bottom: 10px;
+        }
+        
+        .menu a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .menu a:hover, .menu a.active {
+            background: var(--verde);
+            color: black;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--verde);
+        }
+        
+        .page-title {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        /* Editor Layout */
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .editor-panel, .preview-panel {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            background: #000;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--verde);
+            color: black;
+        }
+        
+        .btn-secondary {
+            background: var(--roxo);
+            color: black;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--borda);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .panel-body {
+            padding: 20px;
+            height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--roxo);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(207, 194, 250, 0.3);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        /* Markdown Editor */
+        .markdown-editor {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .editor-toolbar {
+            background: #f5f5f5;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .toolbar-btn {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .toolbar-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .markdown-textarea {
+            width: 100%;
+            min-height: 400px;
+            border: none;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+        
+        /* Preview Styles */
+        .preview-content {
+            font-family: 'Trebuchet MS', sans-serif;
+            line-height: 1.8;
+        }
+        
+        .preview-content h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #000;
+        }
+        
+        .preview-content h2 {
+            font-size: 24px;
+            margin: 25px 0 15px;
+            color: #000;
+        }
+        
+        .preview-content p {
+            margin-bottom: 15px;
+        }
+        
+        .preview-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .preview-content blockquote {
+            border-left: 4px solid var(--verde);
+            padding-left: 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        /* Tags */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .tag {
+            background: var(--roxo);
+            color: black;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .tag-remove {
+            cursor: pointer;
+        }
+        
+        /* Posts List */
+        .posts-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .post-image {
+            height: 180px;
+            background: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .post-content {
+            padding: 15px;
+        }
+        
+        .post-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .post-meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .menu-text {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-pen-nib"></i>
+                <span class="menu-text">Editor Trip</span>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="#" class="active"><i class="fas fa-plus"></i> <span class="menu-text">Novo Post</span></a></li>
+                <li><a href="#"><i class="fas fa-list"></i> <span class="menu-text">Todos os Posts</span></a></li>
+                <li><a href="#"><i class="fas fa-tags"></i> <span class="menu-text">Categorias</span></a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> <span class="menu-text">Estatísticas</span></a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> <span class="menu-text">Configurações</span></a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Criar Novo Post</h1>
+                <div class="header-actions">
+                    <button class="btn btn-outline"><i class="fas fa-eye"></i> Visualizar</button>
+                    <button class="btn btn-primary"><i class="fas fa-save"></i> Salvar Post</button>
+                </div>
+            </div>
+            
+            <div class="editor-container">
+                <!-- Editor Panel -->
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Editor de Conteúdo</h2>
+                        <div class="panel-actions">
+                            <button class="btn btn-outline"><i class="fas fa-redo"></i></button>
+                            <button class="btn btn-outline"><i class="fas fa-question"></i></button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <form id="post-form">
+                            <div class="form-group">
+                                <label class="form-label" for="post-title">Título do Post</label>
+                                <input type="text" id="post-title" class="form-control" placeholder="Digite o título do post">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="post-subtitle">Subtítulo/Descrição</label>
+                                <textarea id="post-subtitle" class="form-control" placeholder="Breve descrição do post"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="post-author">Autor</label>
+                                    <input type="text" id="post-author" class="form-control" placeholder="Nome do autor">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="post-date">Data de Publicação</label>
+                                    <input type="date" id="post-date" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="post-image">Imagem de Destaque</label>
+                                <input type="file" id="post-image" class="form-control">
+                                <small>URL da imagem ou faça upload</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="post-audio">Áudio (Opcional)</label>
+                                <input type="file" id="post-audio" class="form-control" accept="audio/*">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Conteúdo do Post (Markdown)</label>
+                                <div class="markdown-editor">
+                                    <div class="editor-toolbar">
+                                        <button type="button" class="toolbar-btn" data-insert="# "><strong>H1</strong></button>
+                                        <button type="button" class="toolbar-btn" data-insert="## "><strong>H2</strong></button>
+                                        <button type="button" class="toolbar-btn" data-insert="**texto**"><strong>B</strong></button>
+                                        <button type="button" class="toolbar-btn" data-insert="*texto*"><em>I</em></button>
+                                        <button type="button" class="toolbar-btn" data-insert="[link](url)">Link</button>
+                                        <button type="button" class="toolbar-btn" data-insert="![alt](url)">Imagem</button>
+                                        <button type="button" class="toolbar-btn" data-insert="> ">Citação</button>
+                                        <button type="button" class="toolbar-btn" data-insert="- ">Lista</button>
+                                    </div>
+                                    <textarea id="post-content" class="markdown-textarea" placeholder="Escreva o conteúdo do post em Markdown..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Tags</label>
+                                <input type="text" id="tag-input" class="form-control" placeholder="Digite uma tag e pressione Enter">
+                                <div class="tags-container" id="tags-container">
+                                    <!-- Tags serão adicionadas aqui dinamicamente -->
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Pré-visualização</h2>
+                        <div class="panel-actions">
+                            <button class="btn btn-outline"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="preview-content" id="preview-content">
+                            <h1 id="preview-title">Título do Post</h1>
+                            <p id="preview-subtitle">Subtítulo ou descrição do post aparecerá aqui.</p>
+                            
+                            <div class="preview-meta">
+                                <p><strong>Por:</strong> <span id="preview-author">Autor</span> | <span id="preview-date">Data de publicação</span></p>
+                            </div>
+                            
+                            <div id="preview-image">
+                                <!-- Imagem será inserida aqui -->
+                            </div>
+                            
+                            <div id="preview-body">
+                                <p>O conteúdo do post aparecerá aqui após ser convertido de Markdown para HTML.</p>
+                            </div>
+                            
+                            <div class="preview-tags" id="preview-tags">
+                                <!-- Tags serão inseridas aqui -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const postTitle = document.getElementById('post-title');
+        const postSubtitle = document.getElementById('post-subtitle');
+        const postAuthor = document.getElementById('post-author');
+        const postDate = document.getElementById('post-date');
+        const postContent = document.getElementById('post-content');
+        const tagInput = document.getElementById('tag-input');
+        const tagsContainer = document.getElementById('tags-container');
+        const previewTitle = document.getElementById('preview-title');
+        const previewSubtitle = document.getElementById('preview-subtitle');
+        const previewAuthor = document.getElementById('preview-author');
+        const previewDate = document.getElementById('preview-date');
+        const previewBody = document.getElementById('preview-body');
+        const previewTags = document.getElementById('preview-tags');
+        
+        // Tags array
+        let tags = [];
+        
+        // Configurar data atual como padrão
+        const today = new Date().toISOString().split('T')[0];
+        postDate.value = today;
+        previewDate.textContent = formatDate(today);
+        
+        // Event Listeners para atualização em tempo real
+        postTitle.addEventListener('input', updatePreview);
+        postSubtitle.addEventListener('input', updatePreview);
+        postAuthor.addEventListener('input', updatePreview);
+        postDate.addEventListener('change', updatePreview);
+        postContent.addEventListener('input', updatePreview);
+        
+        // Adicionar tags
+        tagInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const tag = tagInput.value.trim();
+                if (tag && !tags.includes(tag)) {
+                    tags.push(tag);
+                    updateTags();
+                    tagInput.value = '';
+                }
+            }
+        });
+        
+        // Botões da barra de ferramentas do editor
+        document.querySelectorAll('.toolbar-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const insertText = this.getAttribute('data-insert');
+                insertAtCursor(postContent, insertText);
+            });
+        });
+        
+        // Funções
+        function updatePreview() {
+            previewTitle.textContent = postTitle.value || 'Título do Post';
+            previewSubtitle.textContent = postSubtitle.value || 'Subtítulo ou descrição do post aparecerá aqui.';
+            previewAuthor.textContent = postAuthor.value || 'Autor';
+            previewDate.textContent = formatDate(postDate.value) || 'Data de publicação';
+            
+            // Converter Markdown para HTML (simulação básica)
+            const markdown = postContent.value;
+            const html = simpleMarkdownParser(markdown);
+            previewBody.innerHTML = html || '<p>O conteúdo do post aparecerá aqui após ser convertido de Markdown para HTML.</p>';
+            
+            updatePreviewTags();
+        }
+        
+        function updateTags() {
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const tagElement = document.createElement('div');
+                tagElement.className = 'tag';
+                tagElement.innerHTML = `
+                    ${tag}
+                    <span class="tag-remove" data-tag="${tag}">&times;</span>
+                `;
+                tagsContainer.appendChild(tagElement);
+            });
+            
+            // Adicionar event listeners para remover tags
+            document.querySelectorAll('.tag-remove').forEach(removeBtn => {
+                removeBtn.addEventListener('click', function() {
+                    const tagToRemove = this.getAttribute('data-tag');
+                    tags = tags.filter(tag => tag !== tagToRemove);
+                    updateTags();
+                    updatePreviewTags();
+                });
+            });
+        }
+        
+        function updatePreviewTags() {
+            previewTags.innerHTML = '';
+            tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'tag';
+                tagElement.textContent = tag;
+                previewTags.appendChild(tagElement);
+            });
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('pt-BR', options);
+        }
+        
+        function insertAtCursor(textarea, text) {
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            
+            // Se há texto selecionado, substituir
+            if (selectedText) {
+                textarea.value = textarea.value.substring(0, start) + 
+                                text.replace('texto', selectedText) + 
+                                textarea.value.substring(end);
+            } else {
+                // Se não há texto selecionado, inserir o texto
+                textarea.value = textarea.value.substring(0, start) + 
+                                text + 
+                                textarea.value.substring(end);
+            }
+            
+            // Reposicionar o cursor
+            textarea.focus();
+            textarea.selectionStart = textarea.selectionEnd = start + text.length;
+            
+            // Atualizar preview
+            updatePreview();
+        }
+        
+        // Parser Markdown simples
+        function simpleMarkdownParser(markdown) {
+            if (!markdown) return '';
+            
+            return markdown
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+                .replace(/!\[(.*?)\]\((.*?)\)/gim, '<img src="$2" alt="$1" style="max-width:100%;height:auto;border-radius:6px;margin:15px 0;">')
+                .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2">$1</a>')
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>');
+        }
+        
+        // Inicializar preview
+        updatePreview();
+    </script>
+</body>
+</html>

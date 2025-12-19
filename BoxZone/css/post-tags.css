@@ -1,0 +1,100 @@
+.conteudo-post-tags {
+	display: flex;
+	flex-direction: column;
+	background: rgba(207, 194, 250, 0.04);
+	padding: 24px;
+	border-radius: 6px;
+	margin: 0 15px;
+	margin-top: 13px;
+	gap: 15px;
+	border: 1px solid rgba(207, 194, 250, 0.3);
+}
+
+/* Lista de tags */
+.conteudo-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.conteudo-tags a {
+	font-family: LTWave-Bold;
+	font-size: 16px;
+	padding: 12px 10px;
+	border: 1px solid #cfc2fa;
+	border-radius: 6px;
+	transition: 0.3s;
+}
+
+.conteudo-tags a:hover {
+	background: #cfc2fa;
+	color: black;
+	cursor: pointer;
+}
+
+/* Botões de compartilhamento */
+.conteudo-social {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.conteudo-social p {
+	width: 100%;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: LTWave-Bold;
+	font-size: 16px;
+}
+
+.conteudo-social a {
+	width: 40px;
+	height: 40px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: 1px solid #cfc2fa;
+	border-radius: 6px;
+	transition: 0.3s;
+}
+
+.conteudo-social a:hover {
+	background: #cfc2fa;
+	color: black;
+	cursor: pointer;
+}
+
+.conteudo-social a i {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 26px;
+	border-radius: 6px;
+}
+
+/* Ajustes para telas menores - 380px */
+@media (min-width: 380px) {
+	.conteudo-social {
+		justify-content: flex-end;
+	}
+	
+	.conteudo-social p {
+		width: auto;
+		justify-content: flex-start;
+	}
+}
+
+/* Tablets - 768px */
+@media (min-width: 768px) {
+	.conteudo-post-tags {
+		flex-direction: row;
+		gap: 30px;
+	}
+	
+	.conteudo-social {
+		flex-wrap: nowrap;
+	}
+}

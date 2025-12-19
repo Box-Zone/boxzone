@@ -1,0 +1,11 @@
+/* ===== COMENTÁRIOS (DISQUS) ===== */
+#disqus_thread {
+	margin: 0 15px;
+	margin-top: 40px;
+}
+
+/* Utilitários - Esconder elementos específicos */
+.post-titulo-md .conteudo-post,
+.post-centro-md .titulo-post {
+	display: none;
+}

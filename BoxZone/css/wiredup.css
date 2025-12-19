@@ -1,0 +1,58 @@
+.WiredUp {
+	margin: 90px auto;
+}
+
+.WiredUp .conteudo-lateral-l img {
+	width: 108px;
+	height: 202px;
+	position: absolute;
+	transform: translateY(-8px);
+}
+
+.WiredUp .conteudo-lateral-c {
+	background: #7ecc00;
+}
+
+.WiredUp .c-bloco-lateral-01 h1 {
+	color: black;
+}
+
+.WiredUp .c-bloco-lateral-01 p:nth-of-type(1) {
+	color: black;
+}
+
+.WiredUp .c-bloco-lateral-01 p:nth-of-type(1) a {
+	color: #4505ff;
+}
+
+.WiredUp .c-bloco-lateral-01 p:nth-of-type(1) img {
+	filter: invert(1);
+}
+
+.WiredUp .c-bloco-lateral-02{
+	border-bottom: 1px solid black!important;
+}
+
+.WiredUp .c-bloco-lateral-02:last-child {
+	border: none!important;
+}
+
+.WiredUp .c-bloco-lateral-02 p:nth-of-type(1) {
+	color: black;
+}
+
+.WiredUp .c-bloco-lateral-02 h1 {
+	color: black;
+}
+
+.WiredUp .c-bloco-lateral-02 p:nth-of-type(2) {
+	color: black;
+}
+
+.WiredUp .c-bloco-lateral-02 p:nth-of-type(2) a {
+	color: #4505ff;
+}
+
+.WiredUp .c-bloco-lateral-02 p:nth-of-type(2) img {
+	filter: invert(1);
+}

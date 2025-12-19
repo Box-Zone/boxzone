@@ -1,0 +1,11 @@
+.BoxLab .conteudo-lateral-l img{
+	width: 89px;
+	height: 158px;
+	position: absolute;
+	transform: translateY(-8px);
+}
+
+
+.BoxLab .conteudo-lateral-c{
+	background: #4200ff;
+}

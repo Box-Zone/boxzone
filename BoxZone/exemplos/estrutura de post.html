@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo de Post Editorial</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f4f4f4;
+      color: #333;
+      padding: 20px;
+    }
+
+    article {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Cabeçalhos */
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    h3 {
+      font-size: 1.2em;
+      margin-top: 15px;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    h4 {
+      font-size: 1em;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      color: #666;
+    }
+
+    .post-lead {
+      font-style: italic;
+      font-size: 1.1em;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    /* Listas */
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* Ênfase textual */
+    strong {
+      font-weight: bold;
+    }
+
+    em {
+      font-style: italic;
+    }
+
+    u {
+      text-decoration: underline;
+    }
+
+    del {
+      text-decoration: line-through;
+    }
+
+    /* Citações */
+    blockquote {
+      border-left: 4px solid #888;
+      padding-left: 15px;
+      margin: 15px 0;
+      font-style: italic;
+      color: #666;
+      background-color: #f9f9f9;
+    }
+
+    cite {
+      display: block;
+      text-align: right;
+      font-size: 0.9em;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    /* Boxes / destaques */
+    aside.post-box {
+      background-color: #e3f2fd;
+      border-left: 4px solid #2196f3;
+      padding: 10px 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    /* Call to Action */
+    .post-cta {
+      background-color: #ffecb3;
+      border-left: 4px solid #ff9800;
+      padding: 10px 15px;
+      margin: 20px 0;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .post-cta a {
+      color: #ff9800;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .post-cta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Rodapé / byline */
+    footer.post-footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #777;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <article class="post">
+    <!-- Cabeçalhos -->
+    <header class="post-header">
+      <h1>Título do Post Exemplo</h1>
+      <h2>Subtítulo explicativo complementando o título</h2>
+      <p class="post-lead">Este é o lead do post, um pequeno resumo que apresenta o assunto e chama atenção.</p>
+    </header>
+
+    <!-- Corpo do texto -->
+    <section class="post-intro">
+      <p>Parágrafo de introdução explicando o tema do post. Aqui você contextualiza o leitor e apresenta a ideia principal.</p>
+    </section>
+
+    <section class="post-content">
+      <h3>Seção 1: Desenvolvimento do Tema</h3>
+      <p>Parágrafo de desenvolvimento. Você pode destacar <strong>palavras importantes</strong>, usar <em>itálico</em> para ênfase, <u>sublinhar termos</u> ou até <del>tachar algo</del> se necessário.</p>
+
+      <h4>Exemplo de Lista</h4>
+      <ul>
+        <li>Item bullet 1</li>
+        <li>Item bullet 2</li>
+        <li>Item bullet 3</li>
+      </ul>
+
+      <h4>Lista Numerada</h4>
+      <ol>
+        <li>Passo 1 do processo</li>
+        <li>Passo 2 do processo</li>
+        <li>Passo 3 do processo</li>
+      </ol>
+
+      <!-- Citação -->
+      <blockquote>
+        "Esta é uma citação em bloco para destacar trechos importantes ou falas de pessoas."
+        <cite>— Autor Fictício</cite>
+      </blockquote>
+
+      <!-- Box / destaque -->
+      <aside class="post-box">
+        <p>Informação extra ou curiosidade relevante, destacada visualmente do texto principal.</p>
+      </aside>
+
+      <!-- Call to Action -->
+      <div class="post-cta">
+        <p>Gostou do post? <a href="#">Comente aqui</a> ou <a href="#">Compartilhe</a>!</p>
+      </div>
+    </section>
+
+    <!-- Conclusão -->
+    <section class="post-conclusion">
+      <p>Parágrafo de conclusão reforçando a mensagem principal do post e sugerindo alguma ação ou reflexão para o leitor.</p>
+    </section>
+
+    <!-- Rodapé / byline -->
+    <footer class="post-footer">
+      <p>Escrito por <strong>Autor Exemplo</strong> em <time datetime="2025-11-21">21 de novembro de 2025</time></p>
+    </footer>
+  </article>
+
+</body>
+</html>

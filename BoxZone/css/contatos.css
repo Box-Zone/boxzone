@@ -1,0 +1,152 @@
+
+		.contatos {
+			width: calc(100% - 30px);
+			margin: 0 auto;
+		}
+		
+		.contatos-descricao {
+		}
+		
+		.contatos-descricao h1 {
+			font-family: HeadingNowTrial;
+			font-size: 79px;
+			font-weight: lighter;
+			line-height: 119px;
+		}
+
+		.contatos-descricao h2 {
+			display: flex;
+			flex-direction: column;
+			font-family: HeadingNowTrial;
+			font-size: 55px;
+			font-weight: lighter;
+			line-height: 52px;
+			margin-top: 134px;
+		}
+
+		.contatos-descricao h2::after{
+			content: '';
+			width: 66px;
+			height: 4px;
+			background: #bdff00;
+			margin-top: 10px;
+		}
+
+		.contatos-descricao p {
+			font-family: trebuc;
+			font-size: 16px;
+			line-height: 24px;
+			margin-top: 9px;
+		}
+
+		.contatos-descricao p a{
+			text-decoration: underline;
+		}
+
+		.contatos-formulario {
+			display: flex;
+			flex-direction: column;
+			row-gap: 15px;
+			margin-top: 42px;
+		}
+
+		.contatos-formulario input {
+			width: 100%;
+			height: 46px;
+			font-family: trebuc;
+			color: #cfc2fa;
+			border: 1px solid #cfc2fa;
+			border-radius: 6px;
+			padding-left: 10px;
+		}
+
+		.contatos-formulario textarea {
+			width: 100%;
+			height: 210px;
+			color: #cfc2fa;
+			border: 1px solid #cfc2fa;
+			border-radius: 6px;
+			padding-left: 10px;
+		}
+
+		.contatos-formulario button {
+			width: 64px;
+			height: 45px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-family: LTWave-Bold;
+			color: #cfc2fa;
+			border: 1px solid;
+			border-radius: 6px;
+			box-shadow: 3px 3px 0px;
+			transition: 0.3s;
+		}
+
+		@media(min-width: 640px){
+			.contatos{
+				max-width: 610px;
+			}
+
+			.contatos-descricao h1 {
+				font-size: 110px;
+				line-height: 165px;
+			}
+
+			.contatos-descricao h2 {
+				font-size: 76px;
+				line-height: 52px;
+			}
+
+			.contatos-formulario input {
+				height: 60px;
+			}
+
+			.contatos-formulario textarea{
+				height: 415px;
+			}
+		}
+
+		@media(min-width: 768px){
+			.contatos{
+				max-width: 573px;
+			}
+		}
+
+		@media(min-width: 1180px){
+			.contatos{
+				max-width: 955px;
+				display: flex;
+				justify-content: space-between;
+			}
+			
+			.contatos-descricao{
+				width: 395px;
+			}
+
+			.contatos-descricao h1 {
+				font-size: 156px;
+				line-height: 234px;
+			}
+
+			.contatos-descricao h2 {
+				font-size: 74px;
+				line-height: 52px;
+				margin-top: 138px;
+			}
+
+			.contatos-formulario{
+				width: 427px;
+				margin-top: 370px;
+			}
+
+			.contatos-formulario input {
+				width: 427px;
+				height: 60px;
+			}
+
+			.contatos-formulario textarea{
+				width: 427px;
+				height: 230px;
+			}
+		}
